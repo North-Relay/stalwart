@@ -1,7 +1,12 @@
 /*
  * SPDX-FileCopyrightText: 2020 Stalwart Labs LLC <hello@stalw.art>
+ * SPDX-FileCopyrightText: 2026 Technologies Alteriom Inc. <engineering@alteriom.com>
  *
  * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-SEL
+ *
+ * This file is part of a fork maintained by Technologies Alteriom Inc.
+ * for the NorthRelay SMTP infrastructure.
+ * Original work: https://github.com/stalwartlabs/stalwart
  */
 
 #![warn(clippy::large_futures)]

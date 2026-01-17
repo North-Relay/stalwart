@@ -1,3 +1,29 @@
+﻿---
+
+##  Notice of Fork
+
+**This repository is a fork of [Stalwart Mail Server](https://github.com/stalwartlabs/stalwart), maintained by Technologies Alteriom Inc. as part of the NorthRelay SMTP infrastructure.**
+
+### Key Differences from Upstream:
+
+- **Two-Pool Routing Architecture**: Optimized for NorthRelay's "Isolated Pool" routing system (SHARED vs. ISOLATED delivery paths)
+- **PostgreSQL-First Configuration**: Enhanced SQL directory integration for tier-based routing
+- **Canadian Compliance**: Tailored for Technologies Alteriom Inc.'s Canadian regulatory requirements (CASL, PIPEDA)
+
+### Upstream Project:
+
+- **Original Repository**: https://github.com/stalwartlabs/stalwart
+- **Official Documentation**: https://stalw.art/docs
+- **License**: AGPLv3 (preserved)
+
+### Contribution Policy:
+
+Contributions to this fork are welcome and will be released under the AGPLv3 license. For contributions to the upstream Stalwart project, please visit the [original repository](https://github.com/stalwartlabs/stalwart).
+
+---
+
+
+
 <p align="center">
     <a href="https://stalw.art">
     <img src="./img/logo-red.svg" height="150">
@@ -5,7 +31,7 @@
 </p>
 
 <h3 align="center">
-  Secure, scalable mail & collaboration server with comprehensive protocol support 🛡️ <br/>(IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV)
+  Secure, scalable mail & collaboration server with comprehensive protocol support ðŸ›¡ï¸ <br/>(IMAP, JMAP, SMTP, CalDAV, CardDAV, WebDAV)
 </h3>
 
 <br>
@@ -145,11 +171,11 @@ Additionally you may purchase an [Enterprise License](https://stalw.art/enterpri
 
 ## Roadmap
 
-Stalwart has reached an exciting point in its journey, it’s now **feature complete**. All the core functionality and open standard email and collaboration protocols that we set out to support are in place. In other words, Stalwart already does everything you’d expect from a modern, standards-compliant mail and collaboration platform.
+Stalwart has reached an exciting point in its journey, itâ€™s now **feature complete**. All the core functionality and open standard email and collaboration protocols that we set out to support are in place. In other words, Stalwart already does everything youâ€™d expect from a modern, standards-compliant mail and collaboration platform.
 
-The next major milestone is all about refinement: finalizing the database schema and focusing on performance optimizations to ensure everything runs as efficiently and reliably as possible. Once that’s done, we’ll be ready to roll out version **1.0**.
+The next major milestone is all about refinement: finalizing the database schema and focusing on performance optimizations to ensure everything runs as efficiently and reliably as possible. Once thatâ€™s done, weâ€™ll be ready to roll out version **1.0**.
 
-Of course, development doesn’t stop there. The community has contributed hundreds of great ideas for improvements and new features, everything from subtle usability tweaks to entirely new integrations. You can see the full list of proposals over on our [GitHub issues](https://github.com/stalwartlabs/stalwart/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc+label%3Aenhancement). If there’s something you’d like to see prioritized, just give it a thumbs up as we plan to implement enhancements based on the community’s votes.
+Of course, development doesnâ€™t stop there. The community has contributed hundreds of great ideas for improvements and new features, everything from subtle usability tweaks to entirely new integrations. You can see the full list of proposals over on our [GitHub issues](https://github.com/stalwartlabs/stalwart/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc+label%3Aenhancement). If thereâ€™s something youâ€™d like to see prioritized, just give it a thumbs up as we plan to implement enhancements based on the communityâ€™s votes.
 
 ## Sponsorship
 
@@ -157,7 +183,7 @@ Your support is crucial in helping us continue to improve the project, add new f
 
 These are some of our open-source sponsors:
 
-<!-- sponsors --><a href="https://github.com/kbjr"><img src="https:&#x2F;&#x2F;github.com&#x2F;kbjr.png" width="60px" alt="User avatar: James Brumond" /></a><a href="https://github.com/MailRoute"><img src="https:&#x2F;&#x2F;github.com&#x2F;MailRoute.png" width="60px" alt="User avatar: MailRoute, Inc." /></a><a href="https://github.com/starsong-consulting"><img src="https:&#x2F;&#x2F;github.com&#x2F;starsong-consulting.png" width="60px" alt="User avatar: Starsong GmbH" /></a><a href="https://github.com/mingfu-design"><img src="https:&#x2F;&#x2F;github.com&#x2F;mingfu-design.png" width="60px" alt="User avatar: Ming Fu Design Ltd. 明孚設計有限公司" /></a><a href="https://github.com/tamwuff"><img src="https:&#x2F;&#x2F;github.com&#x2F;tamwuff.png" width="60px" alt="User avatar: Tamino" /></a><a href="https://github.com/panascais"><img src="https:&#x2F;&#x2F;github.com&#x2F;panascais.png" width="60px" alt="User avatar: panascais" /></a><a href="https://github.com/JanAxelJonsson"><img src="https:&#x2F;&#x2F;github.com&#x2F;JanAxelJonsson.png" width="60px" alt="User avatar: Jan Jonsson" /></a><a href="https://github.com/veyacloud"><img src="https:&#x2F;&#x2F;github.com&#x2F;veyacloud.png" width="60px" alt="User avatar: Veya Cloud" /></a><!-- sponsors -->
+<!-- sponsors --><a href="https://github.com/kbjr"><img src="https:&#x2F;&#x2F;github.com&#x2F;kbjr.png" width="60px" alt="User avatar: James Brumond" /></a><a href="https://github.com/MailRoute"><img src="https:&#x2F;&#x2F;github.com&#x2F;MailRoute.png" width="60px" alt="User avatar: MailRoute, Inc." /></a><a href="https://github.com/starsong-consulting"><img src="https:&#x2F;&#x2F;github.com&#x2F;starsong-consulting.png" width="60px" alt="User avatar: Starsong GmbH" /></a><a href="https://github.com/mingfu-design"><img src="https:&#x2F;&#x2F;github.com&#x2F;mingfu-design.png" width="60px" alt="User avatar: Ming Fu Design Ltd. æ˜Žå­šè¨­è¨ˆæœ‰é™å…¬å¸" /></a><a href="https://github.com/tamwuff"><img src="https:&#x2F;&#x2F;github.com&#x2F;tamwuff.png" width="60px" alt="User avatar: Tamino" /></a><a href="https://github.com/panascais"><img src="https:&#x2F;&#x2F;github.com&#x2F;panascais.png" width="60px" alt="User avatar: panascais" /></a><a href="https://github.com/JanAxelJonsson"><img src="https:&#x2F;&#x2F;github.com&#x2F;JanAxelJonsson.png" width="60px" alt="User avatar: Jan Jonsson" /></a><a href="https://github.com/veyacloud"><img src="https:&#x2F;&#x2F;github.com&#x2F;veyacloud.png" width="60px" alt="User avatar: Veya Cloud" /></a><!-- sponsors -->
 
 <br/>If you would like to support our work, please consider [becoming a sponsor](https://opencollective.com/stalwart).
 

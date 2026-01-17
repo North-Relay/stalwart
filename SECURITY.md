@@ -15,7 +15,9 @@ We provide security updates for the following versions of Stalwart:
 
 ## Reporting a Vulnerability
 
-We take the security of Stalwart very seriously. If you believe you've found a security vulnerability, we encourage you to inform us responsibly through coordinated disclosure.
+**For this fork:** Security vulnerabilities should be reported to Technologies Alteriom Inc. at **security@alteriom.com**. We take the security of NorthRelay's infrastructure very seriously.
+
+**Upstream vulnerabilities:** If the issue affects the upstream Stalwart project, please report to `security@stalw.art` (see [upstream security policy](https://github.com/stalwartlabs/stalwart/blob/main/SECURITY.md)).
 
 ### How to Report
 
@@ -23,9 +25,8 @@ We take the security of Stalwart very seriously. If you believe you've found a s
 
 Instead, please use one of these secure channels:
 
-1. **Email** (preferred): Send details to `security@stalw.art`
+1. **Email** (preferred): Send details to `security@alteriom.com`
 2. **GitHub Security Advisories**: Use the "Report a vulnerability" button in the Security tab
-3. **Backup contact**: If no response within 48 hours, email `hello@stalw.art`
 
 ### What to Include
 

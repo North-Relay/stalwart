@@ -55,3 +55,30 @@ We pledge to act and interact in ways that contribute to an open, welcoming, div
 and healthy community.
 
 You can read the full Code of Conduct [here](https://github.com/stalwartlabs/.github/blob/main/CODE_OF_CONDUCT.md).
+
+---
+
+## Fork-Specific Contribution Policy
+
+**This repository is maintained by Technologies Alteriom Inc. as part of the NorthRelay SMTP infrastructure.**
+
+### Contribution to This Fork
+
+All contributions to this fork (North-Relay/stalwart) will be:
+- Released under the **AGPLv3 license** (same as upstream)
+- Subject to Technologies Alteriom Inc.'s internal review process
+- Considered for upstreaming to stalwartlabs/stalwart where applicable
+
+### Contributing to Upstream
+
+If your contribution is not NorthRelay-specific (e.g., bug fixes, general features), please consider contributing directly to the upstream repository:
+- **Upstream Repository**: https://github.com/stalwartlabs/stalwart
+- **Upstream Contributing Guide**: https://github.com/stalwartlabs/stalwart/blob/main/CONTRIBUTING.md
+
+### NorthRelay-Specific Features
+
+Contributions that enhance NorthRelay's Two-Pool routing architecture, PostgreSQL integration, or Canadian compliance features are especially welcome.
+
+**Contact**: For questions about this fork, email engineering@alteriom.com
+
+---
