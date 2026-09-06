@@ -39,18 +39,6 @@ jobs:
         run: cargo-audit audit --json > cargo-audit.json
       - name: Check server including Azure and Zenoh paths
         run: cargo +1.98.1 check --locked -p stalwart --no-default-features --features 'sqlite postgres mysql s3 redis azure nats enterprise zenoh'
-      - name: Telemetry baggage bounds regression
-        run: |
-          cp -R vendor/opentelemetry_sdk-0.32.1 "$RUNNER_TEMP/otel-tests"
-          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/otel-tests/Cargo.toml" --lib --features testing propagation::baggage
-      - name: HTTP trace identifier compatibility
-        run: |
-          cp -R vendor/http-types-2.12.0 "$RUNNER_TEMP/http-tests"
-          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/http-tests/Cargo.toml" --lib trace::trace_context
-      - name: Zenoh compressed transport round trips
-        run: |
-          cp -R vendor/zenoh-transport-1.10.0 "$RUNNER_TEMP/zenoh-tests"
-          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/zenoh-tests/Cargo.toml" --lib --no-default-features --features 'transport_tcp transport_compression' common::batch::tests
       - name: Retain complete advisory report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -61,3 +49,31 @@ jobs:
       - name: Reject unresolved advisories
         if: always() && steps.audit.outcome != 'success'
         run: exit 1
+  package-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_TARGET_DIR: /tmp/security-package-target
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install test prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang libclang-dev cmake pkg-config libssl-dev
+          rustup toolchain install 1.98.1 --profile minimal
+      - name: Telemetry baggage bounds regression
+        run: |
+          cp -R vendor/opentelemetry_sdk-0.32.1 "$RUNNER_TEMP/otel-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/otel-tests/Cargo.toml" --lib --features 'testing rt-tokio' propagation::baggage
+      - name: HTTP trace identifier compatibility
+        if: ${{ !cancelled() }}
+        run: |
+          cp -R vendor/http-types-2.12.0 "$RUNNER_TEMP/http-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/http-tests/Cargo.toml" --lib trace::trace_context
+      - name: Zenoh compressed transport round trips
+        if: ${{ !cancelled() }}
+        run: |
+          cp -R vendor/zenoh-transport-1.10.0 "$RUNNER_TEMP/zenoh-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/zenoh-tests/Cargo.toml" --lib --no-default-features --features 'transport_tcp transport_compression' common::batch::tests
