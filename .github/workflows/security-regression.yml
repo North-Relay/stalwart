@@ -1,0 +1,57 @@
+name: Dependency security regressions
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: security-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang libclang-dev cmake pkg-config libssl-dev protobuf-compiler nasm
+          rustup toolchain install 1.98.1 --profile minimal
+      - name: Install verified cargo-audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download cargo-audit/v0.22.2 --repo rustsec/rustsec --pattern cargo-audit-x86_64-unknown-linux-gnu-v0.22.2.tgz --dir "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo 'ab28a1bdb54db4d5d8ad5981cf1f959410370b3d28250dbd35f6a44248620e39  cargo-audit-x86_64-unknown-linux-gnu-v0.22.2.tgz' | sha256sum -c -
+          tar -xzf cargo-audit-x86_64-unknown-linux-gnu-v0.22.2.tgz
+          echo "$RUNNER_TEMP/cargo-audit-x86_64-unknown-linux-gnu-v0.22.2" >> "$GITHUB_PATH"
+      - name: Audit the authoritative workspace lockfile
+        id: audit
+        continue-on-error: true # Run compatibility tests too; final step preserves the audit failure.
+        run: cargo-audit audit --json > cargo-audit.json
+      - name: Check server including Azure and Zenoh paths
+        run: cargo +1.98.1 check --locked -p stalwart --no-default-features --features 'sqlite postgres mysql s3 redis azure nats enterprise zenoh'
+      - name: Telemetry baggage bounds regression
+        run: cargo +1.98.1 test --locked -p opentelemetry_sdk --lib propagation::baggage
+      - name: HTTP trace identifier compatibility
+        run: cargo +1.98.1 test --locked -p http-types --lib trace::trace_context
+      - name: Zenoh compressed transport round trips
+        run: cargo +1.98.1 test --locked -p zenoh-transport --lib --features transport_compression common::batch::tests
+      - name: Retain complete advisory report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cargo-audit
+          path: cargo-audit.json
+          retention-days: 14
+      - name: Reject unresolved advisories
+        if: always() && steps.audit.outcome != 'success'
+        run: exit 1

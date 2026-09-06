@@ -34,6 +34,9 @@ members = [
 result_unit_err = "allow"
 
 [patch.crates-io]
+opentelemetry_sdk = { path = "vendor/opentelemetry_sdk-0.32.1" }
+http-types = { path = "vendor/http-types-2.12.0" }
+zenoh-transport = { path = "vendor/zenoh-transport-1.10.0" }
 hickory-proto = { git = "https://github.com/hickory-dns/hickory-dns", rev = "e645086f7863eaab8d961421a348b06ea613ebd3" }
 hickory-net = { git = "https://github.com/hickory-dns/hickory-dns", rev = "e645086f7863eaab8d961421a348b06ea613ebd3" }
 hickory-resolver = { git = "https://github.com/hickory-dns/hickory-dns", rev = "e645086f7863eaab8d961421a348b06ea613ebd3" }
