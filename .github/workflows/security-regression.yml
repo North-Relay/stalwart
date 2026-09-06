@@ -40,11 +40,17 @@ jobs:
       - name: Check server including Azure and Zenoh paths
         run: cargo +1.98.1 check --locked -p stalwart --no-default-features --features 'sqlite postgres mysql s3 redis azure nats enterprise zenoh'
       - name: Telemetry baggage bounds regression
-        run: cargo +1.98.1 test --locked -p opentelemetry_sdk --lib propagation::baggage
+        run: |
+          cp -R vendor/opentelemetry_sdk-0.32.1 "$RUNNER_TEMP/otel-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/otel-tests/Cargo.toml" --lib propagation::baggage
       - name: HTTP trace identifier compatibility
-        run: cargo +1.98.1 test --locked -p http-types --lib trace::trace_context
+        run: |
+          cp -R vendor/http-types-2.12.0 "$RUNNER_TEMP/http-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/http-tests/Cargo.toml" --lib trace::trace_context
       - name: Zenoh compressed transport round trips
-        run: cargo +1.98.1 test --locked -p zenoh-transport --lib --features transport_compression common::batch::tests
+        run: |
+          cp -R vendor/zenoh-transport-1.10.0 "$RUNNER_TEMP/zenoh-tests"
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/zenoh-tests/Cargo.toml" --lib --no-default-features --features 'transport_tcp transport_compression' common::batch::tests
       - name: Retain complete advisory report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
