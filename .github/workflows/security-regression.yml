@@ -42,7 +42,7 @@ jobs:
       - name: Telemetry baggage bounds regression
         run: |
           cp -R vendor/opentelemetry_sdk-0.32.1 "$RUNNER_TEMP/otel-tests"
-          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/otel-tests/Cargo.toml" --lib propagation::baggage
+          cargo +1.98.1 test --manifest-path "$RUNNER_TEMP/otel-tests/Cargo.toml" --lib --no-default-features --features trace propagation::baggage
       - name: HTTP trace identifier compatibility
         run: |
           cp -R vendor/http-types-2.12.0 "$RUNNER_TEMP/http-tests"
